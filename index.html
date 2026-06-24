@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Liedwunsch Schulfest</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+
+<h1>🎵 Liedwunsch</h1>
+
+<input id="song" placeholder="Songtitel">
+<button onclick="senden()">Absenden</button>
+
+<p id="status"></p>
+
+<script>
+
+const supabaseUrl = "https://xwthiqlmphlhnmltujde.supabase.co/rest/v1/";
+const supabaseKey = "sb_publishable_tt7ki7Bin6ZRemJk5NXaJw_uPqabfN4";
+
+const client = supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
+
+async function senden() {
+
+    const song =
+        document.getElementById("song").value;
+
+    const { error } =
+        await client
+        .from("song_requests")
+        .insert([{ song }]);
+
+    document.getElementById("status").innerText =
+        error ? "Fehler" : "Wunsch gesendet!";
+}
+
+</script>
+
+</body>
+</html>

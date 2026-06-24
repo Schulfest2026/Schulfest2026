@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>DJ Ansicht</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+
+<h1>🎧 Liedwünsche</h1>
+
+<ul id="liste"></ul>
+
+<script>
+
+const supabaseUrl = "DEINE_URL";
+const supabaseKey = "DEIN_ANON_KEY";
+
+const client = supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
+
+async function laden() {
+
+    const { data } =
+        await client
+        .from("song_requests")
+        .select("*")
+        .order("created_at");
+
+    let html = "";
+
+    data.forEach(wunsch => {
+        html += `<li>${wunsch.song}</li>`;
+    });
+
+    document.getElementById("liste").innerHTML =
+        html;
+}
+
+laden();
+
+setInterval(laden, 3000);
+
+</script>
+
+</body>
+</html>
